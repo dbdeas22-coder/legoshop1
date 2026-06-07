@@ -2,6 +2,13 @@
 session_start();
 include_once 'config/database.php';
 
+$cartActions = ['add', 'update', 'decrease', 'remove', 'clear'];
+if (isset($_GET['action']) && in_array($_GET['action'], $cartActions, true) && empty($_SESSION['user_login'])) {
+    $_SESSION['error_message'] = 'Vui lòng đăng nhập để quản lý giỏ hàng.';
+    header('Location: login.php');
+    exit;
+}
+
 //thêm sản phẩm vào giỏ hàng action = add
 if (isset($_GET['action']) && $_GET['action'] == 'add') {
     if (isset($_GET['prd_id'])) {

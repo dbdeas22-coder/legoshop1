@@ -7,6 +7,11 @@ if (!isset($_GET['page']) || $_GET['page'] !== 'checkout') {
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
+if (empty($_SESSION['user_login'])) {
+    $_SESSION['error_message'] = 'Vui lòng đăng nhập để thanh toán.';
+    header('Location: login.php');
+    exit;
+}
 include_once 'config/database.php';
 
 $cartItems = $_SESSION['cart'] ?? [];

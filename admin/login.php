@@ -40,9 +40,9 @@ if (isset($_POST['btn_login'])) {
 				// Fallback: if passwords stored in plaintext, compare and rehash
 				if ($pass === $stored) {
 					$newHash = password_hash($pass, PASSWORD_DEFAULT);
-					$updt = $conn->prepare('UPDATE users SET user_pass = ? WHERE user_id = ?');
+					$updt = $conn->prepare('UPDATE users SET user_pass = ? WHERE users_id = ?');
 					if ($updt) {
-						$updt->bind_param('si', $newHash, $user['user_id']);
+						$updt->bind_param('si', $newHash, $user['users_id']);
 						$updt->execute();
 					}
 					session_regenerate_id(true);

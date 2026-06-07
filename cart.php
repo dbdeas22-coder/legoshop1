@@ -150,9 +150,15 @@ unset($_SESSION['error_message']);
                         <a href="process_cart.php?action=clear" class="btn btn-warning" onclick="return confirm('Xóa toàn bộ giỏ hàng?')">
                             <i class="fas fa-broom"></i> Xóa toàn bộ
                         </a>
-                        <a href="index.php?page=checkout" class="btn btn-success">
-                            <i class="fas fa-credit-card"></i> Thanh toán
-                        </a>
+                        <?php if (!empty($_SESSION['user_login'])): ?>
+                            <a href="index.php?page=checkout" class="btn btn-success">
+                                <i class="fas fa-credit-card"></i> Thanh toán
+                            </a>
+                        <?php else: ?>
+                            <a href="login.php" class="btn btn-secondary">
+                                <i class="fas fa-sign-in-alt"></i> Đăng nhập để thanh toán
+                            </a>
+                        <?php endif; ?>
                     </div>
                 </div>
             </div>

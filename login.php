@@ -3,6 +3,15 @@ session_start();
 include_once 'config/database.php';
 $error = [];
 $loginEmail = '';
+$flashMessage = '';
+if (!empty($_SESSION['error_message'])) {
+    $flashMessage = $_SESSION['error_message'];
+    unset($_SESSION['error_message']);
+}
+if (!empty($_SESSION['success_message'])) {
+    $flashMessage = $_SESSION['success_message'];
+    unset($_SESSION['success_message']);
+}
 
 if (!empty($_SESSION['user_login'])) {
     header('Location: index.php');
@@ -91,6 +100,9 @@ if (isset($_POST['btn_login'])) {
                     <div class="card-body p-4">
                         <h3 class="card-title mb-4 text-center">Đăng nhập khách hàng</h3>
 
+                        <?php if (!empty($flashMessage)): ?>
+                            <div class="alert alert-warning"><?php echo htmlspecialchars($flashMessage); ?></div>
+                        <?php endif; ?>
                         <?php if (!empty($error['login_fail'])): ?>
                             <?php echo $error['login_fail']; ?>
                         <?php endif; ?>

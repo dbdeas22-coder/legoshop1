@@ -45,12 +45,21 @@ if (isset($_GET['prd_id'])) {
     </div>
 
     <div id="add-cart" class="d-flex gap-3 py-3">
-        <a href="process_cart.php?action=add&prd_id=<?= $row['prd_id'] ?>" role="button" class="flex-grow-1 btn btn-primary btn-sm <?= $row['prd_status'] == 0 ? 'disabled' : '' ?>">
-            <i class="fas fa-shopping-cart"></i> Thêm vào giỏ hàng
-        </a>
-        <a href="process_cart.php?action=add&prd_id=<?= $row['prd_id'] ?>" role="button" class="flex-grow-1 btn btn-warning btn-sm <?= $row['prd_status'] == 0 ? 'disabled' : '' ?>">
-            <i class="fas fa-bolt"></i> Mua ngay
-        </a>
+        <?php if (!empty($_SESSION['user_login'])): ?>
+            <a href="process_cart.php?action=add&prd_id=<?= $row['prd_id'] ?>" role="button" class="flex-grow-1 btn btn-primary btn-sm <?= $row['prd_status'] == 0 ? 'disabled' : '' ?>">
+                <i class="fas fa-shopping-cart"></i> Thêm vào giỏ hàng
+            </a>
+            <a href="process_cart.php?action=add&prd_id=<?= $row['prd_id'] ?>" role="button" class="flex-grow-1 btn btn-warning btn-sm <?= $row['prd_status'] == 0 ? 'disabled' : '' ?>">
+                <i class="fas fa-bolt"></i> Mua ngay
+            </a>
+        <?php else: ?>
+            <a href="login.php" role="button" class="flex-grow-1 btn btn-secondary btn-sm <?= $row['prd_status'] == 0 ? 'disabled' : '' ?>">
+                <i class="fas fa-sign-in-alt"></i> Đăng nhập
+            </a>
+            <a href="login.php" role="button" class="flex-grow-1 btn btn-secondary btn-sm <?= $row['prd_status'] == 0 ? 'disabled' : '' ?>">
+                <i class="fas fa-sign-in-alt"></i> Đăng nhập
+            </a>
+        <?php endif; ?>
     </div>
 <div id="product-body" class="row">
     <div class="col-lg-12 col-md-12 col-sm-12">

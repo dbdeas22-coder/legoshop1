@@ -1,76 +1,52 @@
-CREATE DATABASE k17mobile_shop;
-USE k17mobile_shop;
--- phpMyAdmin SQL Dump
--- version 4.9.1
--- https://www.phpmyadmin.net/
---
--- Máy chủ: 127.0.0.1
--- Thời gian đã tạo: Th3 14, 2020 lúc 03:00 PM
--- Phiên bản máy phục vụ: 10.4.8-MariaDB
--- Phiên bản PHP: 7.3.11
+CREATE DATABASE IF NOT EXISTS k17lego_shop;
+USE k17lego_shop;
 
+SET FOREIGN_KEY_CHECKS = 0; -- Tạm thời tắt kiểm tra để khởi tạo cấu trúc mượt mà
 SET AUTOCOMMIT = 0;
 START TRANSACTION;
 SET time_zone = "+00:00";
 
-
-/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
-/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
-/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!40101 SET NAMES utf8mb4 */;
-
---
--- Cơ sở dữ liệu: `mobile_shop`
---
-
 -- --------------------------------------------------------
-
---
--- Cấu trúc bảng cho bảng `category`
---
-
+-- 1. Bảng Danh mục (Category)
+-- --------------------------------------------------------
+DROP TABLE IF EXISTS `category`;
 CREATE TABLE `category` (
-  `cat_id` int(11) NOT NULL,
-  `cat_name` varchar(255) NOT NULL
-) ;
+  `cat_id` INT(11) NOT NULL AUTO_INCREMENT,
+  `cat_name` VARCHAR(255) NOT NULL,
+  `cat_status` TINYINT(1) NOT NULL DEFAULT 1,
+  PRIMARY KEY (`cat_id`),
+  UNIQUE KEY `cat_name` (`cat_name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Đang đổ dữ liệu cho bảng `category`
---
-
-INSERT INTO `category` (`cat_id`, `cat_name`) VALUES
-(1, 'Creator'),
-(2, 'Technich'),
-(3, 'Star Wars'),
-(4, 'City'),
-(5, 'Friends'),
-(6, 'Architecture'),
-(7, 'Duplo');
+INSERT INTO `category` (`cat_id`, `cat_name`, `cat_status`) VALUES
+(1, 'Creator', 1),
+(2, 'Technich', 1),
+(3, 'Star Wars', 1),
+(4, 'City', 1),
+(5, 'Friends', 1),
+(6, 'Architecture', 1),
+(7, 'Duplo', 1);
 
 -- --------------------------------------------------------
-
---
--- Cấu trúc bảng cho bảng `product`
---
-
+-- 2. Bảng Sản phẩm (Product)
+-- --------------------------------------------------------
+DROP TABLE IF EXISTS `product`;
 CREATE TABLE `product` (
-  `prd_id` int(11) NOT NULL,
-  `cat_id` int(11) NOT NULL,
-  `prd_name` varchar(255) NOT NULL,
-  `prd_image` varchar(255) NOT NULL,
-  `prd_price` int(11) UNSIGNED NOT NULL,
-  `prd_warranty` varchar(255) NOT NULL,
-  `prd_accessories` varchar(255) NOT NULL,
-  `prd_new` varchar(255) NOT NULL,
-  `prd_promotion` varchar(255) NOT NULL,
-  `prd_status` int(1) NOT NULL,
-  `prd_featured` int(1) NOT NULL,
-  `prd_details` text NOT NULL
-) ;
-
---
--- Đang đổ dữ liệu cho bảng `product`
---
+  `prd_id` INT(11) NOT NULL AUTO_INCREMENT,
+  `cat_id` INT(11) NOT NULL,
+  `prd_name` VARCHAR(255) NOT NULL,
+  `prd_image` VARCHAR(255) NOT NULL,
+  `prd_price` INT(11) UNSIGNED NOT NULL,
+  `prd_warranty` VARCHAR(255) NOT NULL,
+  `prd_accessories` VARCHAR(255) NOT NULL,
+  `prd_new` VARCHAR(255) NOT NULL,
+  `prd_promotion` VARCHAR(255) NOT NULL,
+  `prd_status` TINYINT(1) NOT NULL DEFAULT 1,
+  `prd_featured` TINYINT(1) NOT NULL DEFAULT 0,
+  `prd_details` TEXT NOT NULL,
+  PRIMARY KEY (`prd_id`),
+  CONSTRAINT `FK_CateProduct` FOREIGN KEY (`cat_id`) REFERENCES `category` (`cat_id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `product` (`prd_id`, `cat_id`, `prd_name`, `prd_image`, `prd_price`, `prd_warranty`, `prd_accessories`, `prd_new`, `prd_promotion`, `prd_status`, `prd_featured`, `prd_details`) VALUES
 (1, 1, 'Lego Creator Volkswagen Beetle', 'product-1.png', 2490000, '950 chi tiết', 'Hướng dẫn lắp ráp, phụ kiện', 'Từ 16 tuổi', 'Phiên bản đặc biệt', 1, 1, 'Bộ Lego Creator Volkswagen Beetle với thiết kế hoài cổ và chi tiết chân thực, phù hợp trưng bày.'),
@@ -102,23 +78,19 @@ INSERT INTO `product` (`prd_id`, `cat_id`, `prd_name`, `prd_image`, `prd_price`,
 (27, 7, 'Lego Duplo Town Submarine Adventure', 'product-27.png', 1200000, '40 chi tiết', 'Hướng dẫn', 'Từ 2 tuổi', 'Phù hợp gia đình', 1, 0, 'Chuyến phiêu lưu du thuyền dưới nước Lego Duplo với sinh vật biển và nhân vật đáng yêu.');
 
 -- --------------------------------------------------------
-
---
--- Cấu trúc bảng cho bảng `comment`
---
-
+-- 3. Bảng Bình luận (Comments)
+-- --------------------------------------------------------
+DROP TABLE IF EXISTS `comments`;
 CREATE TABLE `comments` (
-  `comm_id` int(11) NOT NULL,
-  `prd_id` int(11) NOT NULL,
-  `comm_name` varchar(255) NOT NULL,
-  `comm_mail` varchar(255) NOT NULL,
-  `comm_date` datetime NOT NULL,
-  `comm_details` text NOT NULL
-) ;
-
---
--- Đang đổ dữ liệu cho bảng `comment`
---
+  `comm_id` INT(11) NOT NULL AUTO_INCREMENT,
+  `prd_id` INT(11) NOT NULL,
+  `comm_name` VARCHAR(255) NOT NULL,
+  `comm_mail` VARCHAR(255) NOT NULL,
+  `comm_date` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `comm_details` TEXT NOT NULL,
+  PRIMARY KEY (`comm_id`),
+  CONSTRAINT `fk_comments_product` FOREIGN KEY (`prd_id`) REFERENCES `product` (`prd_id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `comments` (`comm_id`, `prd_id`, `comm_name`, `comm_mail`, `comm_date`, `comm_details`) VALUES
 (1, 1, 'Nguyễn Văn A', 'nguyenvana@gmail.com', '2018-12-12 20:59:56', 'Đây thực sự là một sản phẩm tuyệt vời'),
@@ -150,22 +122,18 @@ INSERT INTO `comments` (`comm_id`, `prd_id`, `comm_name`, `comm_mail`, `comm_dat
 (27, 27, 'Nguyễn Văn A', 'nguyenvana@gmail.com', '2018-12-12 20:59:56', 'Đây thực sự là một sản phẩm tuyệt vời');
 
 -- --------------------------------------------------------
-
---
--- Cấu trúc bảng cho bảng `users`
---
-
+-- 4. Bảng Thành viên quản trị (Users)
+-- --------------------------------------------------------
+DROP TABLE IF EXISTS `users`;
 CREATE TABLE `users` (
-  `users_id` int(11) NOT NULL,
-  `user_full` varchar(255) NOT NULL,
-  `user_mail` varchar(255) NOT NULL,
-  `user_pass` varchar(255) NOT NULL,
-  `user_level` int(1) NOT NULL
-) ;
-
---
--- Đang đổ dữ liệu cho bảng `user`
---
+  `users_id` INT(11) NOT NULL AUTO_INCREMENT,
+  `user_full` VARCHAR(255) NOT NULL,
+  `user_mail` VARCHAR(255) NOT NULL,
+  `user_pass` VARCHAR(255) NOT NULL,
+  `user_level` TINYINT(1) NOT NULL COMMENT '1: Admin, 2: Member/Staff',
+  PRIMARY KEY (`users_id`),
+  UNIQUE KEY `user_mail` (`user_mail`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `users` (`users_id`, `user_full`, `user_mail`, `user_pass`, `user_level`) VALUES
 (1, 'Administrator', 'admin@gmail.com', '123456', 1),
@@ -174,126 +142,54 @@ INSERT INTO `users` (`users_id`, `user_full`, `user_mail`, `user_pass`, `user_le
 (4, 'Nguyễn Van C', 'nguyenvanc@gmail.com', '123456', 2),
 (5, 'Nguyễn Van D', 'nguyenvand@gmail.com', '123456', 2);
 
+-- --------------------------------------------------------
+-- 5. Bảng Khách hàng thành viên (Customers)
+-- --------------------------------------------------------
+DROP TABLE IF EXISTS `customers`;
+CREATE TABLE `customers` (
+  `cus_id` INT(11) NOT NULL AUTO_INCREMENT,
+  `cus_name` VARCHAR(50) NOT NULL,
+  `cus_email` VARCHAR(50) NOT NULL,
+  `cus_phone` VARCHAR(15) NOT NULL,
+  `cus_address` VARCHAR(128) NOT NULL,
+  `cus_password` VARCHAR(255) NOT NULL,
+  `created` INT(11) NOT NULL,
+  PRIMARY KEY (`cus_id`),
+  UNIQUE KEY `cus_email` (`cus_email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS `customers` (
-
-  `cus_id` int(11) NOT NULL AUTO_INCREMENT,
-
-  `cus_name` varchar(50) COLLATE utf8_unicode_ci NOT NULL,
-
-  `cus_email` varchar(50) COLLATE utf8_unicode_ci NOT NULL,
-
-  `cus_phone` varchar(15) COLLATE utf8_unicode_ci NOT NULL,
-
-  `cus_address` varchar(128) COLLATE utf8_unicode_ci NOT NULL,
-
-  `cus_password` varchar(40) COLLATE utf8_unicode_ci NOT NULL,
-
-  `created` int(11) NOT NULL,
-
-  PRIMARY KEY (`cus_id`)
-
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci AUTO_INCREMENT=19 ;
-
---
--- Chỉ mục cho các bảng đã đổ
---
-
---
--- Chỉ mục cho bảng `category`
---
-ALTER TABLE `category`
-  ADD PRIMARY KEY (`cat_id`),
-  ADD UNIQUE KEY `cat_name` (`cat_name`);
-
---
--- Chỉ mục cho bảng `comment`
---
-ALTER TABLE `comments`
-  ADD PRIMARY KEY (`comm_id`);
-
---
--- Chỉ mục cho bảng `product`
---
-ALTER TABLE `product`
-  ADD PRIMARY KEY (`prd_id`);
-
---
--- Chỉ mục cho bảng `user`
---
-ALTER TABLE `users`
-  ADD PRIMARY KEY (`users_id`),
-  ADD UNIQUE KEY `user_mail` (`user_mail`);
-
---
--- AUTO_INCREMENT cho các bảng đã đổ
---
-
---
--- AUTO_INCREMENT cho bảng `category`
---
-ALTER TABLE `category`
-  MODIFY `cat_id` int(11) NOT NULL AUTO_INCREMENT;
-
--- usersusers
--- AUTO_INCREMENT cho bảng `comments`
---
-ALTER TABLE `comments`
-  MODIFY `comm_id` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT cho bảng `product`
---
-ALTER TABLE `product`
-  MODIFY `prd_id` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT cho bảng `users`
---
-ALTER TABLE `users`
-  MODIFY `users_id` int(11) NOT NULL AUTO_INCREMENT;
-COMMIT;
-
-/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
-/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
-/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
-
-ALTER TABLE `product`
-	ADD CONSTRAINT FK_CateProduct FOREIGN KEY(cat_id) REFERENCES  category(cat_id);
-	
-
---
--- Cấu trúc bảng cho bảng `Orders`
---
+-- --------------------------------------------------------
+-- 6. Bảng Đơn hàng (Orders)
+-- --------------------------------------------------------
+DROP TABLE IF EXISTS `Orders`;
 CREATE TABLE `Orders` (
-    `order_id` int(11) NOT NULL AUTO_INCREMENT,
-    `OrderNumber` int(11) NOT NULL,
-	`user_name` varchar(50) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
-	`user_email` varchar(50) COLLATE utf8_bin NOT NULL,
-	`user_phone` varchar(20) COLLATE utf8_bin NOT NULL,
-	`status` tinyint(4) NOT NULL DEFAULT '0',
-	`amount` decimal(15,4) NOT NULL DEFAULT '0.0000',
-	`created` int(11) NOT NULL DEFAULT '0',
-    PRIMARY KEY (`order_id`)
-);
---
--- Cấu trúc bảng cho bảng `OrderDetail`
---
-CREATE TABLE IF NOT EXISTS `OrderDetail` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `order_id` int(11) NOT NULL,
-  `prd_id` int(11) NOT NULL,
-  `qty` int(11) NOT NULL DEFAULT '0',
-  `price` decimal(15,4) NOT NULL DEFAULT '0.0000',
+  `order_id` INT(11) NOT NULL AUTO_INCREMENT,
+  `OrderNumber` INT(11) NOT NULL,
+  `cus_id` INT(11) DEFAULT NULL COMMENT 'Liên kết tài khoản khách mua (nếu có)',
+  `user_name` VARCHAR(50) NOT NULL,
+  `user_email` VARCHAR(50) NOT NULL,
+  `user_phone` VARCHAR(20) NOT NULL,
+  `status` TINYINT(4) NOT NULL DEFAULT 0,
+  `amount` DECIMAL(15,2) NOT NULL DEFAULT 0.00,
+  `created` INT(11) NOT NULL DEFAULT 0,
+  PRIMARY KEY (`order_id`),
+  CONSTRAINT `FK_Order_Customer` FOREIGN KEY (`cus_id`) REFERENCES `customers` (`cus_id`) ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+-- 7. Bảng Chi tiết đơn hàng (OrderDetail)
+-- --------------------------------------------------------
+DROP TABLE IF EXISTS `OrderDetail`;
+CREATE TABLE `OrderDetail` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `order_id` INT(11) NOT NULL,
+  `prd_id` INT(11) NOT NULL,
+  `qty` INT(11) NOT NULL DEFAULT 0,
+  `price` DECIMAL(15,2) NOT NULL DEFAULT 0.00,
   PRIMARY KEY (`id`),
-  CONSTRAINT FK_Detail_Order FOREIGN KEY (`order_id`) REFERENCES Orders(`order_id`),
-  CONSTRAINT FK_Detail_Product FOREIGN KEY (`prd_id`) REFERENCES product(`prd_id`)
+  CONSTRAINT `FK_Detail_Order` FOREIGN KEY (`order_id`) REFERENCES `Orders` (`order_id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `FK_Detail_Product` FOREIGN KEY (`prd_id`) REFERENCES `product` (`prd_id`) ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8 COLLATE=utf8_bin AUTO_INCREMENT=6 ;
-
-ALTER TABLE comments 
-ADD CONSTRAINT fk_comments_product 
-FOREIGN KEY (prd_id) REFERENCES product(prd_id);
-
-ALTER TABLE category
-ADD cat_status TINYINT(1) NOT NULL DEFAULT 0;
+SET FOREIGN_KEY_CHECKS = 1; -- Mở lại kiểm tra khóa ngoại sau khi hoàn tất thiết lập cấu trúc
+COMMIT;

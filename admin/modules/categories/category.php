@@ -83,7 +83,7 @@ $totalPages = ceil($totalRows / $rowsPerPage);
 								<tr>
 									<td><?php echo ($rows['cat_id']); ?></td>
 									<td><?php echo ($rows['cat_name']); ?></td>
-									<td><?php echo ($rows['cat_status'] == 0 ? $active_status : $inactive_status); ?></td>
+									<td><?php echo ($rows['cat_status'] == 1 ? $active_status : $inactive_status); ?></td>
 									<td class="form-group">
 										<a href="index.php?page_layout=edit_category&id=<?php echo urlencode($rows['cat_id']); ?>" class="btn btn-primary"><i class="glyphicon glyphicon-pencil"></i></a>
 										<a href="index.php?page_layout=edit_category&id=<?php echo urlencode($rows['cat_id']); ?>&delete=1" class="btn btn-danger" onclick="return confirm('Bạn có chắc muốn xóa danh mục này không?');"><i class="glyphicon glyphicon-remove"></i></a>

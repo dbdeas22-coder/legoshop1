@@ -4,6 +4,12 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 include_once 'config/database.php';
 
+if (empty($_SESSION['user_login'])) {
+    $_SESSION['error_message'] = 'Vui lòng đăng nhập để thêm sản phẩm vào giỏ hàng.';
+    header('Location: login.php');
+    exit();
+}
+
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['add_to_cart'])) {
     $prd_id = isset($_POST['prd_id']) ? intval($_POST['prd_id']) : 0;
     $quantity = isset($_POST['quantity']) && is_numeric($_POST['quantity']) && $_POST['quantity'] > 0 ? intval($_POST['quantity']) : 1;

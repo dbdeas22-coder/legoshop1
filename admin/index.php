@@ -1,12 +1,13 @@
 <?php 
 	session_start();
     ob_start();
-	if(!isset($_SESSION['user_login'])) {
+	if (empty($_SESSION['user_login'])) {
 		header('Location: login.php');
+		exit;
 	}
-    if($_SESSION['user_login']['user_level'] == 2) {
+    if (!empty($_SESSION['user_login']['user_level']) && $_SESSION['user_login']['user_level'] == 2) {
         define('STAFF', true);
-    } else if($_SESSION['user_login']['user_level'] == 1) {
+    } else if (!empty($_SESSION['user_login']['user_level']) && $_SESSION['user_login']['user_level'] == 1) {
         define('ADMIN', true);
     }
 //     echo "<pre>";

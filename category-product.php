@@ -78,9 +78,15 @@ if ($cat_id) {
                                     <input type="hidden" name="prd_id" value="<?= $row['prd_id'] ?>">
                                     <input type="hidden" name="add_to_cart" value="1">
                                     <input type="hidden" name="quantity" value="1">
-                                    <button type="submit" class="btn btn-sm btn-danger flex-grow-1" <?= $row['prd_status'] == 0 ? 'disabled' : '' ?>>
-                                        <i class="fas fa-shopping-cart"></i> Thêm
-                                    </button>
+                                    <?php if (!empty($_SESSION['user_login'])): ?>
+                                        <button type="submit" class="btn btn-sm btn-danger flex-grow-1" <?= $row['prd_status'] == 0 ? 'disabled' : '' ?>>
+                                            <i class="fas fa-shopping-cart"></i> Thêm
+                                        </button>
+                                    <?php else: ?>
+                                        <a href="login.php" class="btn btn-sm btn-secondary flex-grow-1 <?= $row['prd_status'] == 0 ? 'disabled' : '' ?>">
+                                            <i class="fas fa-sign-in-alt"></i> Đăng nhập
+                                        </a>
+                                    <?php endif; ?>
                                     <a href="index.php?page=product-detail&prd_id=<?= $row['prd_id'] ?>" class="btn btn-sm btn-outline-primary flex-grow-1">
                                         <i class="fas fa-eye"></i> Xem
                                     </a>
